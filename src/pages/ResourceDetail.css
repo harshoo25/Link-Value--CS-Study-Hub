@@ -1,0 +1,21 @@
+.detail-page { padding-top: 96px; min-height: 100vh; background: var(--bg-secondary); }
+.detail-container { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; color: var(--text-primary); }
+.detail-back { color: var(--accent); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+.detail-meta { color: var(--text-muted); font-size: 13px; margin: 24px 0 6px; }
+.detail-title { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; }
+.detail-desc { color: var(--text-secondary); line-height: 1.6; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
+.detail-actions button, .detail-open {
+  border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary);
+  border-radius: var(--radius-md); padding: 9px 14px; font: inherit; cursor: pointer;
+  display: inline-flex; gap: 6px; align-items: center; text-decoration: none;
+}
+.detail-open { border-color: var(--accent); color: var(--accent); }
+.detail-delete:hover { color: var(--rose); border-color: var(--rose); }
+.detail-notes label { display: block; font-weight: 600; margin-bottom: 8px; }
+.detail-notes textarea {
+  width: 100%; box-sizing: border-box; padding: 12px; font: inherit; resize: vertical;
+  background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+.detail-hint { color: var(--text-muted); font-size: 13px; margin-top: 6px; }

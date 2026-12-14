@@ -1,0 +1,225 @@
+.resource-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 22px 20px 18px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0.55;
+}
+
+.resource-card:hover {
+  border-color: var(--border-hover);
+  background-color: var(--bg-card);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-semester {
+  color: var(--text-muted);
+}
+
+.breadcrumb-separator {
+  color: #b4b9ad;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+}
+
+.status-mastered {
+  background-color: var(--green-glow);
+  color: var(--green);
+  border: 1px solid rgba(71, 122, 91, 0.18);
+}
+
+.status-mastered .pill-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--green);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.status-inprogress {
+  background-color: var(--amber-glow);
+  color: #9a6b38;
+  border: 1px solid rgba(187, 134, 80, 0.2);
+}
+
+.status-inprogress .pill-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--amber);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.status-toread {
+  background-color: var(--purple-glow);
+  color: var(--purple);
+  border: 1px solid rgba(107, 100, 138, 0.16);
+}
+
+.status-toread .pill-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-secondary);
+  border-radius: 50%;
+}
+
+.card-title {
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.tag-pill {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tag-pill:hover {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--accent-subtle);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.visit-btn > span:first-child,
+.domain-label {
+  white-space: nowrap;
+}
+
+.domain-label {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.visit-btn:hover {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+}
+
+.visit-icon {
+  flex-shrink: 0;
+}
+
+.domain-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.visit-btn:hover .domain-label {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.delete-card-btn {
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color var(--transition-fast);
+}
+
+.delete-card-btn:hover {
+  color: var(--rose);
+  background: rgba(179, 101, 94, 0.1);
+}
+
+.details-link {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: none;
+  padding: 4px 8px;
+}
+.details-link:hover { text-decoration: underline; }

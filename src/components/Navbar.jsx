@@ -40,6 +40,7 @@ export default function Navbar({
       <div className="nav-center">
         <a href="#explore" className="nav-link" onClick={() => onNavigate('home')}>ABOUT US</a>
         <a href="#categories" className="nav-link" onClick={() => onNavigate('home')}>CATEGORIES</a>
+        <button type="button" className="nav-link" onClick={() => onNavigate('discover')}>DISCOVER</button>
         <a href="#cta" className="nav-link" onClick={() => onNavigate('home')}>FAQ</a>
       </div>
 

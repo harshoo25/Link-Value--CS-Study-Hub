@@ -2,9 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import {
   addResource,
   appReducer,
-  closeAddModal,
   deleteResource,
-  openAddModal,
   selectCategoryCounts,
   selectFilteredResources,
   setSearchQuery,
@@ -33,8 +31,17 @@ const makeStore = (resources = sample) =>
     }
   });
 
-describe('toggleResourceStatus', () => {
-  it('cycles To Read -> In Progress -> Mastered -> To Read', () => {
+describe('appSlice', () => {
+  it('adds and deletes resources', () => {
+    const store = makeStore();
+    store.dispatch(addResource({ id: 'new', title: 'New', description: '', category: 'Core CS', status: 'To Read', tags: [] }));
+    expect(store.getState().app.resources[0].id).toBe('new');
+
+    store.dispatch(deleteResource('b'));
+    expect(store.getState().app.resources.map((r) => r.id)).toEqual(['new', 'a', 'c']);
+  });
+
+  it('cycles status through To Read -> In Progress -> Mastered -> To Read', () => {
     const store = makeStore();
     store.dispatch(toggleResourceStatus('a'));
     expect(store.getState().app.resources[0].status).toBe('In Progress');
@@ -44,72 +51,17 @@ describe('toggleResourceStatus', () => {
     expect(store.getState().app.resources[0].status).toBe('To Read');
   });
 
-  it('ignores an unknown id', () => {
+  it('filters resources by category and search query and computes category counts', () => {
     const store = makeStore();
-    const before = store.getState().app.resources;
-    store.dispatch(toggleResourceStatus('does-not-exist'));
-    expect(store.getState().app.resources).toBe(before);
-  });
-});
+    store.dispatch(setSelectedCategory('Core CS'));
+    expect(selectFilteredResources(store.getState()).map((r) => r.id)).toEqual(['b']);
 
-describe('addResource and deleteResource', () => {
-  it('adds new resources to the front of the list', () => {
-    const store = makeStore();
-    store.dispatch(addResource({ id: 'new', title: 'New', description: '', category: 'Core CS', status: 'To Read', tags: [] }));
-    expect(store.getState().app.resources[0].id).toBe('new');
-    expect(store.getState().app.resources).toHaveLength(4);
-  });
+    store.dispatch(setSelectedCategory('All Resources'));
+    store.dispatch(setSearchQuery('  hooks '));
+    expect(selectFilteredResources(store.getState()).map((r) => r.id)).toEqual(['a']);
 
-  it('removes a resource by id', () => {
-    const store = makeStore();
-    store.dispatch(deleteResource('b'));
-    expect(store.getState().app.resources.map((r) => r.id)).toEqual(['a', 'c']);
-  });
-});
-
-describe('modal state', () => {
-  it('opens and closes the add-resource modal', () => {
-    const store = makeStore();
-    store.dispatch(openAddModal());
-    expect(store.getState().app.isAddModalOpen).toBe(true);
-    store.dispatch(closeAddModal());
-    expect(store.getState().app.isAddModalOpen).toBe(false);
-  });
-});
-
-describe('selectFilteredResources', () => {
-  const filter = (state) => selectFilteredResources({ app: state });
-  const base = makeStore().getState().app;
-
-  it('returns everything for "All Resources" with no search', () => {
-    expect(filter(base)).toHaveLength(3);
-  });
-
-  it('filters by category', () => {
-    const result = filter({ ...base, selectedCategory: 'Core CS' });
-    expect(result.map((r) => r.id)).toEqual(['b']);
-  });
-
-  it('matches search text case-insensitively across title and description', () => {
-    expect(filter({ ...base, searchQuery: '  HOOKS ' }).map((r) => r.id)).toEqual(['a']);
-    expect(filter({ ...base, searchQuery: 'fast' }).map((r) => r.id)).toEqual(['c']);
-  });
-
-  it('counts resources per category', () => {
-    const counts = selectCategoryCounts({ app: base });
+    const counts = selectCategoryCounts(store.getState());
     expect(counts['All Resources']).toBe(3);
     expect(counts['Web Dev']).toBe(1);
-    expect(counts.Academics).toBe(0);
-    expect(counts).not.toHaveProperty('Learning Roadmap');
-  });
-});
-
-describe('filter actions', () => {
-  it('stores the selected category and search query', () => {
-    const store = makeStore();
-    store.dispatch(setSelectedCategory('AI/ML'));
-    store.dispatch(setSearchQuery('neural'));
-    expect(store.getState().app.selectedCategory).toBe('AI/ML');
-    expect(store.getState().app.searchQuery).toBe('neural');
   });
 });

@@ -15,6 +15,7 @@ import { addResource, closeAddModal } from './store/appSlice';
 
 const ResourceDetail = lazy(() => import('./pages/ResourceDetail'));
 const StudyPage = lazy(() => import('./pages/StudyPage'));
+const DiscoverPage = lazy(() => import('./pages/DiscoverPage'));
 
 export default function App() {
   const dispatch = useDispatch();
@@ -48,7 +49,7 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (page) => {
-      const target = { home: '/', dashboard: '/dashboard', study: '/my-study' }[page] ?? '/';
+      const target = { home: '/', dashboard: '/dashboard', discover: '/discover', study: '/my-study' }[page] ?? '/';
       navigate(target);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -76,6 +77,8 @@ export default function App() {
               <Route path="category/:categorySlug" element={<DashboardPage />} />
               <Route path="resource/:resourceId" element={<ResourceDetail />} />
             </Route>
+
+            <Route path="/discover" element={<DiscoverPage />} />
 
             <Route
               path="/my-study"

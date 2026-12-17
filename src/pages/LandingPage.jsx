@@ -10,43 +10,43 @@ import Footer from '../components/Footer';
 import { openAddModal, selectCategoryCounts, setSelectedCategory } from '../store/appSlice';
 import { pathForCategory } from '../utils/categories';
 
+// Public landing page: reads live counts from Redux and routes visitors to the dashboard.
 export default function LandingPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const resources = useSelector((state) => state.app.resources);
   const categoryCounts = useSelector(selectCategoryCounts);
 
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  const handleExplore = useCallback(() => {
-    navigate('/dashboard');
-    scrollTop();
-  }, [navigate]);
-
-  const handleSelectCategory = useCallback(
-    (name) => {
-      navigate(pathForCategory(name));
-      scrollTop();
+  const goTo = useCallback(
+    (path) => {
+      navigate(path);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [navigate]
   );
 
+  const handleExplore = useCallback(() => goTo('/dashboard'), [goTo]);
+
+  const handleSelectCategory = useCallback(
+      (categoryName) => goTo(pathForCategory(categoryName)),
+        [goTo]
+  );
+
   const handleExploreAll = useCallback(() => {
     dispatch(setSelectedCategory('All Resources'));
-    navigate('/dashboard');
-    scrollTop();
-  }, [dispatch, navigate]);
+  goTo('/dashboard');
+}, [dispatch, goTo]);
 
-  const handleOpenAddModal = useCallback(() => dispatch(openAddModal()), [dispatch]);
+const handleOpenAddModal = useCallback(() => dispatch(openAddModal()), [dispatch]);
 
-  return (
-    <>
-      <Hero onExplore={handleExplore} />
-      <Features />
-      <CategoriesSection onSelectCategory={handleSelectCategory} categoryCounts={categoryCounts} />
-      <StatsSection resources={resources} />
-      <CtaSection onExplore={handleExploreAll} />
-      <Footer onSelectCategory={handleSelectCategory} onOpenAddModal={handleOpenAddModal} />
-    </>
-  );
+return (
+  <>
+    <Hero onExplore={handleExplore} />
+    <Features />
+    <CategoriesSection onSelectCategory={handleSelectCategory} categoryCounts={categoryCounts} />
+    <StatsSection resources={resources} />
+    <CtaSection onExplore={handleExploreAll} />
+    <Footer onSelectCategory={handleSelectCategory} onOpenAddModal={handleOpenAddModal} />
+  </>
+);
 }

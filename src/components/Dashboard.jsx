@@ -1,9 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './Dashboard.css';
 import Sidebar from './Sidebar';
 import ResourceCard from './ResourceCard';
-import ResourceProgressGraph from './ResourceProgressGraph';
-import { Filter, X, ArrowLeft, Search } from 'lucide-react';
+import { Filter, X, ArrowLeft, Search, Compass } from 'lucide-react';
 
 export default function Dashboard({
   resources,
@@ -60,6 +60,10 @@ export default function Dashboard({
                   aria-label="Search resources"
                 />
               </label>
+              <Link to="/discover" className="discover-dash-btn">
+                <Compass size={15} aria-hidden="true" />
+                <span>Discover</span>
+              </Link>
               <button className="add-resource-dash-btn" onClick={onOpenAddModal}>
                 <span>Add Resource</span>
               </button>
@@ -100,11 +104,6 @@ export default function Dashboard({
               </button>
             </div>
           )}
-
-          <ResourceProgressGraph
-            resources={resources}
-            selectedCategory={selectedCategory}
-          />
 
           {resources.length > 0 ? (
             <div className="resource-grid">

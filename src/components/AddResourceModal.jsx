@@ -13,6 +13,7 @@ const SEMESTERS = [
   'Semester 7'
 ];
 
+// Controlled modal form for creating and saving a new CS study resource.
 export default function AddResourceModal({ isOpen, onClose, onAddResource }) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -25,17 +26,31 @@ export default function AddResourceModal({ isOpen, onClose, onAddResource }) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const resetForm = () => {
+    setTitle('');
+    setDescription('');
+    setCategory('Core CS');
+    setSemester('Semester 1');
+    setUrl('');
+    setTagsInput('');
+    setStatus('To Read');
+    setError('');
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    // Validate required fields before building the resource object.
     if (!title.trim() || !url.trim()) {
       setError('Please provide both a Title and a URL.');
       return;
     }
 
+    // Turn comma, space, or # separated input (e.g. "React, Hooks") into a clean tag array.
     const parsedTags = tagsInput
       .split(/[,#\s]+/)
-      .map((t) => t.trim())
-      .filter((t) => t.length > 0);
+      .map((tag) => tag.trim())
+      .filter(Boolean);
 
     const newResource = {
       id: `res-${Date.now()}`,
@@ -49,14 +64,7 @@ export default function AddResourceModal({ isOpen, onClose, onAddResource }) {
     };
 
     onAddResource(newResource);
-    setTitle('');
-    setDescription('');
-    setCategory('Core CS');
-    setSemester('Semester 1');
-    setUrl('');
-    setTagsInput('');
-    setStatus('To Read');
-    setError('');
+    resetForm();
     onClose();
   };
 
@@ -65,7 +73,7 @@ export default function AddResourceModal({ isOpen, onClose, onAddResource }) {
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h2>Add New CS Resource</h2>
-          <button className="close-btn" onClick={onClose}>
+          <button type="button" className="close-btn" onClick={onClose}>
             <X size={18} />
           </button>
         </div>
